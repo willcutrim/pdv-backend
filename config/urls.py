@@ -10,6 +10,11 @@ urlpatterns = [
     path("api/v1/products/", include("apps.products.urls")),
     path("api/v1/customers/", include("apps.customers.urls")),
     path("api/v1/sales/", include("apps.sales.urls")),
+    path(
+        "api/v1/dashboard/",
+        include("apps.dashboard.urls", namespace="dashboard_v1"),
+    ),
+    path("api/dashboard/", include("apps.dashboard.urls", namespace="dashboard")),
     path("api/v1/cash-register/", include("apps.cash_register.urls")),
     path("api/v1/permissions/", include("apps.permissions.urls")),
 ]

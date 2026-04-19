@@ -41,6 +41,7 @@ LOCAL_APPS = [
     "apps.products.apps.ProductsConfig",
     "apps.customers.apps.CustomersConfig",
     "apps.sales.apps.SalesConfig",
+    "apps.dashboard.apps.DashboardConfig",
     "apps.cash_register.apps.CashRegisterConfig",
     "apps.permissions.apps.PermissionsConfig",
 ]
