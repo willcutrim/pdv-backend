@@ -1,0 +1,3 @@
+"""
+Customers-specific API permissions.
+"""

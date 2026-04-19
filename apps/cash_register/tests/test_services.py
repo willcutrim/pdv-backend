@@ -1,0 +1,3 @@
+"""
+Cash register service tests.
+"""

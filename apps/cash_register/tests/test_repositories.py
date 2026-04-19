@@ -1,0 +1,3 @@
+"""
+Cash register repository tests.
+"""

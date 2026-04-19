@@ -1,0 +1,3 @@
+"""
+Companies selector tests.
+"""

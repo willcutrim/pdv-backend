@@ -1,0 +1,3 @@
+"""
+Companies-specific API permissions.
+"""

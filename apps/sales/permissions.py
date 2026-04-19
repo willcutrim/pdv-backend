@@ -1,0 +1,3 @@
+"""
+Sales-specific API permissions.
+"""

@@ -1,0 +1,3 @@
+"""
+Sales repository tests.
+"""

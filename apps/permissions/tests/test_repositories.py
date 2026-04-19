@@ -1,0 +1,3 @@
+"""
+Permissions repository tests.
+"""
