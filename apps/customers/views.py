@@ -107,3 +107,24 @@ class CustomerInactivateAPIView(CompanyScopedAPIViewMixin, BaseRetrieveAPIView):
 
     def patch(self, request, *args, **kwargs):
         return self.post(request, *args, **kwargs)
+
+
+class CustomerActivateAPIView(CompanyScopedAPIViewMixin, BaseRetrieveAPIView):
+    serializer_class = CustomerDetailSerializer
+    permission_classes = (CanAccessCustomers,)
+
+    def get_object(self):
+        return selectors.get_customer_by_id_and_company(
+            company_id=self.get_company_id(),
+            customer_id=self.kwargs["pk"],
+        )
+
+    def post(self, request, *args, **kwargs):
+        customer = services.activate_customer(customer=self.get_object())
+        return success_response(
+            data=CustomerDetailSerializer(customer).data,
+            message="Cliente ativado com sucesso.",
+        )
+
+    def patch(self, request, *args, **kwargs):
+        return self.post(request, *args, **kwargs)

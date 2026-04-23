@@ -3,6 +3,7 @@ from django.urls import path
 from apps.customers.views import (
     CustomerDetailAPIView,
     CustomerInactivateAPIView,
+    CustomerActivateAPIView,
     CustomerListAPIView,
 )
 
@@ -16,5 +17,10 @@ urlpatterns = [
         "<uuid:pk>/inactivate/",
         CustomerInactivateAPIView.as_view(),
         name="customer-inactivate",
+    ),
+    path(
+        "<uuid:pk>/activate/",
+        CustomerActivateAPIView.as_view(),
+        name="customer-activate",
     ),
 ]

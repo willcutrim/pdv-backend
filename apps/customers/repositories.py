@@ -23,3 +23,11 @@ def inactivate_customer(*, customer: Customer) -> Customer:
     customer.is_active = False
     customer.save(update_fields=["is_active", "updated_at"])
     return customer
+
+def activate_customer(*, customer: Customer) -> Customer:
+    if customer.is_active:
+        return customer
+
+    customer.is_active = True
+    customer.save(update_fields=["is_active", "updated_at"])
+    return customer

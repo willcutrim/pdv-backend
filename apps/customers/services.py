@@ -21,3 +21,7 @@ def update_customer(*, customer: Customer, data: dict) -> Customer:
 @transaction.atomic
 def inactivate_customer(*, customer: Customer) -> Customer:
     return repositories.inactivate_customer(customer=customer)
+
+@transaction.atomic
+def activate_customer(*, customer: Customer) -> Customer:
+    return repositories.activate_customer(customer=customer)
