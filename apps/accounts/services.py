@@ -81,6 +81,9 @@ def update_user(*, membership: UserCompany, data: dict) -> UserCompany:
             )
         user_data["email"] = email
 
+    if membership_data.get("is_active") is True and not membership.user.is_active:
+        user_data["is_active"] = True
+
     if user_data:
         repositories.update_user(user=membership.user, data=user_data)
     if membership_data:

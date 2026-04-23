@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -43,6 +44,11 @@ class LoginSerializer(TokenObtainPairSerializer):
     company_id = serializers.UUIDField(required=False)
 
     def validate(self, attrs):
+        attrs = attrs.copy()
+        email = attrs.get(self.username_field)
+        if isinstance(email, str):
+            attrs[self.username_field] = get_user_model().objects.normalize_email(email).lower()
+
         super().validate(attrs)
 
         membership = resolve_user_membership(
